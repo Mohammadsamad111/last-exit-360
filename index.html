@@ -79,7 +79,10 @@
     </div>
    </div>
   </div>
-  <button id="store"><svg viewBox="0 0 24 24"><path d="m3 10 2-7h14l2 7M4 11v10h16V11M9 21v-7h6v7M3 10q3 5 6 0 3 5 6 0 3 5 6 0"/></svg> GUN STORE <span class="coin">$</span><b id="bank">0</b></button>
+  <div id="lobbyActions">
+   <button id="store"><svg viewBox="0 0 24 24"><path d="m3 10 2-7h14l2 7M4 11v10h16V11M9 21v-7h6v7M3 10q3 5 6 0 3 5 6 0 3 5 6 0"/></svg> GUN STORE <span class="coin">$</span><b id="bank">0</b></button>
+   
+  </div>
   <div id="record"><svg><use href="#cup"/></svg>BEST SCORE <b id="best">0</b></div>
  </section>
  <section id="modal" hidden><article id="panel"></article></section>
@@ -90,5 +93,5 @@
  </div>
  <section id="loading" hidden><strong id="loadTitle">STARTING ENGINE</strong><i></i></section>
 </main>
-<script src="menu.js"></script><script defer src="game.js"></script>
+<div id="network" hidden role="status">Connecting…</div><script src="sound.js"></script><script src="portal.js"></script><script src="menu.js"></script><script defer src="game.js"></script>
 </body></html>

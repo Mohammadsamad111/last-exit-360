@@ -182,7 +182,8 @@ h1{margin:0;transform:rotate(-4deg);filter:drop-shadow(2px 6px 0 #0809079e) drop
  #hud #hint,#lowAmmo{max-width:49vw}
 }
 .coin{display:inline-grid;place-items:center;width:1.12em;height:1.12em;line-height:1;background:#ffc243;border:2px solid #ffdf79;box-shadow:0 1px 0 #9c570b;border-radius:50%;font:inherit;color:#553407;text-shadow:none}
-#store{position:absolute;left:max(var(--gutter),env(safe-area-inset-left));top:max(var(--gutter),env(safe-area-inset-top));padding:.5em .78em;gap:.48em;font-size:clamp(15px,2.5vmin,24px);border:1px solid #f1ae43;background:#13130ee8;border-radius:5px;color:#ffe8ba}
+#lobbyActions{position:absolute;left:max(var(--gutter),env(safe-area-inset-left));top:max(var(--gutter),env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:clamp(6px,1.2vmin,12px);align-items:center;max-width:calc(100vw - 3 * var(--util) - 4 * var(--gutter) - 18px);z-index:2}
+#store,#dailyAd{position:relative;padding:.46em .74em;gap:.42em;font-size:clamp(14px,2.3vmin,22px);border:1px solid #f1ae43;background:#13130ee8;border-radius:5px;color:#ffe8ba;white-space:nowrap}
 #store b,#store svg{color:var(--amber)}
 #store .coin{margin-left:.42em}
 #panel .purchase{display:grid;grid-template-columns:24% 1fr auto;text-align:left;gap:12px;padding:.55em .66em;font-size:clamp(16px,2.75vmin,22px);border-radius:5px;background:#111d20}
@@ -193,7 +194,7 @@ h1{margin:0;transform:rotate(-4deg);filter:drop-shadow(2px 6px 0 #0809079e) drop
 #purse{right:var(--pad);top:calc(var(--pad) + clamp(43px,6vmin,59px));background:#091317bc;padding:.23em .5em;display:flex;align-items:center;gap:.38em;font-size:clamp(15px,2vmin,21px);border-radius:4px;color:#ffd06a}
 #hud #gateHint{position:absolute;bottom:calc(var(--floor) + var(--slotH) + 10px);left:50%;transform:translateX(-50%);padding:.42em .8em;background:#461807f5;color:#fff0bf;border:2px solid #ffb326;border-radius:4px;max-width:54vw;font-size:clamp(14px,2.6vmin,21px);animation:urgent 1.6s infinite}
 @keyframes urgent{50%{background:#8d300d;box-shadow:0 0 10px #ffac3455}}
-@media(max-height:490px){#store{top:10px;left:12px;padding:.3em .5em;font-size:14px}#panel .purchase{margin-top:5px!important;padding:.3em .5em}#panel p{margin-bottom:6px}}
+@media(max-height:490px){#lobbyActions{top:10px;left:12px;gap:6px}#store,#dailyAd{padding:.28em .48em;font-size:13px}#panel .purchase{margin-top:5px!important;padding:.3em .5em}#panel p{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){#hud #gateHint{animation:none}}
 #panel.campaign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:16px 18px 20px;max-width:min(95vw,640px)}
 #panel.campaign h2{grid-column:1/-1;margin:0 0 4px;font-size:clamp(25px,4vh,40px)}
@@ -272,3 +273,110 @@ h1{margin:0;transform:rotate(-4deg);filter:drop-shadow(2px 6px 0 #0809079e) drop
  #hud.mobile #distance{width:38vw;font-size:11px}
  #hud.mobile #health i{width:10vw}
 }
+
+/* === v7 Polish: Mobile Reload Clearance (Zero Overlap!) & Sleek Non-Cluttered Banners === */
+#warning{top:calc(var(--pad) + 2.35em);background:#8f1a0ec8;border:1px solid #ffbc79b8;font-size:clamp(11px,1.72vmin,15px);padding:.2em .68em;border-radius:3px;clip-path:none;letter-spacing:.05em}
+#warning.oncar{background:#b81d0ed6}
+#notice{top:21%;font-size:clamp(18px,3.1vmin,30px)}
+#hud #gateHint{padding:.32em .68em;font-size:clamp(12px,2.1vmin,17px)}
+@media(max-aspect-ratio:11/10){
+ #hud #warning{top:calc(var(--pad) + 4.35em);font-size:12px;padding:.22em .62em;max-width:48vw}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #hud #warning{top:44px;font-size:11px}
+}
+#hud.mobile #reload{bottom:var(--above);right:calc(var(--right) + var(--offset));left:auto;width:var(--turn);height:var(--turn);font-size:calc(var(--turn)*.42);background:#09151ede;border-color:#e6f5ffcc;z-index:4;touch-action:none}
+#hud.mobile.reversed #reload{left:calc(var(--left) + var(--offset));right:auto}
+#hud.mobile #loadout{z-index:3}
+#hud.mobile #loadout button{width:min(27vw,122px)}
+@media(max-width:635px),(max-aspect-ratio:11/10){
+ #hud.mobile #driveInfo{bottom:calc(var(--above) + var(--turn) + 8px);right:var(--right);left:auto;width:var(--action);height:36px;font-size:11px;padding-left:.4em}
+ #hud.mobile.reversed #driveInfo{right:auto;left:var(--left)}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #hud.mobile #reload,#hud.mobile #flip{width:46px;height:46px;font-size:18px}
+ #hud.mobile #driveInfo{height:var(--slotH);bottom:var(--floor);left:var(--left);right:auto}
+}
+
+/* === v9 Gun Store Power Stat Bars === */
+#panel .purchase{gap:10px;padding:.5em .62em}
+#panel .gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px}
+#panel .gstats span{display:flex;align-items:center;gap:4px;font-size:11px;color:#b8c8ca;letter-spacing:.04em}
+#panel .gstats i{flex:1;height:5px;background:#ffffff24;border-radius:2px;overflow:hidden;display:block}
+#panel .gstats em{display:block;height:100%;border-radius:2px}
+
+/* === v10 Machine Gun Active Slot Highlight === */
+#loadout button.mg[aria-pressed=true]{color:#ff8458;border-color:#ff5432;background:linear-gradient(130deg,#54160ef5,#1b1010f5);box-shadow:inset 0 0 0 1px #ff5c36,0 0 14px #ff4c2466}
+#loadout button.mg em{background:linear-gradient(90deg,#ff4824,#ffbe38)}
+
+/* === v14 Mobile Controls Config Section & Interactive HUD Layout Editor === */
+#panel .mobSection{margin-top:16px;padding-top:14px;border-top:2px solid #ffb32788;text-align:left}
+#panel .mobTitle{display:flex;align-items:center;gap:8px;margin-bottom:6px;font:normal 1.25rem Poster,Dash,sans-serif;letter-spacing:.06em;color:#ffbe4e}
+#panel .mobTitle svg{width:1.15em;height:1.15em;color:#ffb327}
+#panel .mobBtn{width:100%;margin-top:12px;min-height:44px;border:1px solid #ffb327cc;background:linear-gradient(135deg,#352411,#171a1c);color:#ffe4a6;font-size:1rem;letter-spacing:.05em;border-radius:4px}
+#panel .mobBtn:hover{background:linear-gradient(135deg,#4c3114,#20282a)}
+#hud.mobile #shoot,#hud.mobile #ads,#hud.mobile #flip,#hud.mobile #reload,#hud.mobile #loadout,#hud.mobile #vanAlert{opacity:var(--mob-alpha,.95)}
+#hud.mobile #shoot{display:flex!important}
+#hud.mobile .mob-custom{left:var(--mx)!important;top:var(--my)!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%) scale(var(--ms,1))!important;opacity:var(--mo,var(--mob-alpha,.95))!important}
+#hud.mobile #shoot.mob-custom.pressed{transform:translate(-50%,-50%) scale(calc(var(--ms,1) * .93))!important}
+
+#mobEditor{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:40;background:radial-gradient(ellipse at center,#101d22f2,#060c0ff7);backdrop-filter:blur(6px);touch-action:none;user-select:none}
+#mobEditor .me-stage{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px}
+#mobEditor .me-bar{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:5;width:min(96vw,640px);background:#0b1417f2;border:1px solid #ffb32788;border-radius:8px;padding:8px 12px;box-shadow:0 10px 30px #000a;display:flex;flex-direction:column;gap:6px}
+#mobEditor .me-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+#mobEditor .me-tag{background:#ffb327;color:#16120a;padding:2px 8px;border-radius:3px;font-weight:700;letter-spacing:.06em}
+#mobEditor .me-tip{color:#c9d6d8;font:normal 13px Arial,sans-serif;letter-spacing:0}
+#mobEditor .me-sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mobEditor .me-sliders label{display:flex;align-items:center;gap:6px;font-size:13px;color:#e8ecec}
+#mobEditor .me-sliders output{color:#ffbe4e;min-width:36px;text-align:right}
+#mobEditor .me-sliders input{flex:1;accent-color:#ffb327}
+#mobEditor .me-acts{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}
+#mobEditor .me-acts button{height:36px;font-size:13px;border-radius:4px}
+#mobEditor .me-acts .primary{height:36px;font-size:15px}
+#mobEditor .me-node{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font:700 13px/1.1 Dash,Arial,sans-serif;letter-spacing:.05em;color:#fff4dc;background:#102229d8;border:2px dashed #ffffff88;cursor:grab;touch-action:none;box-shadow:0 4px 16px #0008}
+#mobEditor .me-node:active{cursor:grabbing}
+#mobEditor .me-node.active{border:2.5px solid #ffb327;background:#3e2711e6;box-shadow:0 0 0 4px #ffb32744,0 6px 20px #000a;color:#ffda85;z-index:3}
+#mobEditor .me-circle,#mobEditor .me-small,#mobEditor .me-radar{border-radius:50%}
+#mobEditor .me-wide{border-radius:8px}
+@media(max-width:520px){
+ #mobEditor .me-sliders{grid-template-columns:1fr;gap:4px}
+ #mobEditor .me-bar{padding:7px 9px}
+ #mobEditor .me-acts button{font-size:12px;height:34px}
+ #mobEditor .me-acts .primary{font-size:14px;height:34px}
+}
+
+/* === v15 Lobby Daily Ad Reward, Locked Levels & Sound Indicator === */
+#dailyAd.ready{border-color:#57e8a8;background:linear-gradient(135deg,#132c22f0,#0d1916f0);color:#d8ffe9;box-shadow:0 0 14px #3be29a33}
+#dailyAd.ready svg{color:#57e8a8}
+#dailyAd.ready b{color:#ffcf52}
+#dailyAd.claimed{border-color:#ffffff33;background:#10171ac8;color:#9aa8ab;opacity:.82}
+#dailyAd.claimed svg{color:#7cd9a2}
+#dailyAd.claimed b{color:#7cd9a2;font-size:.86em}
+#sound.need-tap{border-color:#ffb327;box-shadow:0 0 0 2px #ffb32766,0 0 14px #ff9d1c66;animation:sndPulse 1.4s ease-in-out infinite}
+@keyframes sndPulse{50%{box-shadow:0 0 0 5px #ffb32722,0 0 18px #ffb327aa}}
+#panel.campaign .lvMsg{grid-column:1/-1;margin:0 0 4px;font:normal 14px/1.3 Arial,sans-serif;color:#ffd278;letter-spacing:.01em}
+#panel.campaign button.route.locked{filter:grayscale(.82) brightness(.56);border-color:#ffffff22;border-left-color:#68747a;cursor:not-allowed}
+#panel.campaign button.route.locked:hover{filter:grayscale(.75) brightness(.64);border-color:#ff785488;transform:none}
+#panel.campaign button.route.current{border-color:#ffb327cc;box-shadow:inset 0 0 0 1px #ffb32755}
+#panel.campaign .lvTag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 6px;border-radius:3px;font:700 11px/1.2 Dash,Arial,sans-serif;letter-spacing:.06em}
+#panel.campaign .lvTag.lk{background:#2d1414e6;color:#ff947a;border:1px solid #ff6a4a66}
+#panel.campaign .lvTag.ok{background:#123324e6;color:#6ef0b4;border:1px solid #4ae09c66}
+#panel.campaign .lvTag.cur{background:#472c0de6;color:#ffd060;border:1px solid #ffb32788}
+#panel.campaign .lvLock{width:14px;height:14px;color:#ff947a;vertical-align:middle;margin-right:4px}
+@keyframes lvShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+#panel.campaign button.route.shake{animation:lvShake .32s ease}
+#panel .adCard{margin:8px 0 14px;padding:16px 14px;border:1px solid #ffb32777;border-radius:8px;background:linear-gradient(145deg,#19262b,#0b1114);text-align:center}
+#panel .adCard.done{border-color:#57e8a888;background:linear-gradient(145deg,#122920,#0a1210)}
+#panel .adBadge{display:inline-block;padding:3px 9px;border-radius:99px;background:#ffb32722;border:1px solid #ffb32788;color:#ffca58;font-size:12px;letter-spacing:.08em;margin-bottom:8px}
+#panel .adCard h3{margin:4px 0 6px;font:normal 22px/1.15 Poster,Dash,sans-serif;color:#fff6e2;letter-spacing:.04em}
+#panel .adProg{height:10px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin:12px 0;border:1px solid #ffffff26}
+#panel .adProg i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#ff9818,#ffdc4e);transition:width .08s linear}
+#panel .adPrize{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:5px;background:#ffb32722;color:#ffd56b;font-size:18px;letter-spacing:.06em}
+#panel button.adWait{opacity:.62;cursor:wait}
+@media(max-width:440px){#store,#dailyAd{font-size:12px;padding:.36em .52em}}
+
+#network:not([hidden]){position:fixed;inset:0;z-index:100;background:#020609ba;display:grid;place-items:center;color:white;font:22px Dash,sans-serif}
+#signup{border:1px solid #ffc74c;background:#241b0df5;color:#fff5cd;padding:.46em .74em;border-radius:5px;font-size:clamp(13px,2.3vmin,22px);gap:.4em;white-space:nowrap}
+#signup b{color:#ffcf52}#signup[hidden],#dailyAd[hidden]{display:none!important}
+@media(max-height:490px){#signup{font-size:13px;padding:.28em .48em}}
+@media(max-width:480px){#signup{font-size:12px;padding:.36em .52em}}
