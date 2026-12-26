@@ -380,3 +380,14 @@ h1{margin:0;transform:rotate(-4deg);filter:drop-shadow(2px 6px 0 #0809079e) drop
 #signup b{color:#ffcf52}#signup[hidden],#dailyAd[hidden]{display:none!important}
 @media(max-height:490px){#signup{font-size:13px;padding:.28em .48em}}
 @media(max-width:480px){#signup{font-size:12px;padding:.36em .52em}}
+
+#panel:has(.gearTabs){max-width:min(96vw,650px);padding:16px}
+#panel:has(.gearTabs) h2{font-size:26px;margin:0 0 8px}
+#panel .gearTabs{display:flex;gap:6px;margin-bottom:10px}
+#panel .gearTabs button:not(.utility){margin:0;font-size:clamp(15px,3vw,20px);padding:4px;background:#192932;color:white}
+#panel .gearTabs [aria-pressed=true]:not(.utility){background:#ffb73c;color:#101718}
+#panel:has(.gearTabs) p{font-size:13px;margin:6px auto}
+#panel:has(.gearTabs) .purchase{margin-top:7px;gap:8px;padding:8px;letter-spacing:.02em;grid-template-columns:25% 1fr auto}
+#panel .purchase svg{background:linear-gradient(125deg,#24353d,#080f14);border-radius:4px}
+#panel .purchase small{font:13px/1.4 Arial,sans-serif;text-transform:none}
+@media(max-width:480px){#panel:has(.gearTabs) .purchase{grid-template-columns:27% 1fr;gap:4px 8px}#panel .purchase b{grid-column:2}#panel .purchase svg{grid-row:span 2}}
